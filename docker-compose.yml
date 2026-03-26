@@ -1,0 +1,30 @@
+version: '3'
+
+services:
+
+  app1:
+    build: .
+    environment:
+      - PORT=5001
+
+  app2:
+    build: .
+    environment:
+      - PORT=5002
+
+  app3:
+    build: .
+    environment:
+      - PORT=5003
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./frontend:/usr/share/nginx/html
+    depends_on:
+      - app1
+      - app2
+      - app3
